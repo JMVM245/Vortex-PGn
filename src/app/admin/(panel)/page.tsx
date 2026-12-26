@@ -5,8 +5,11 @@ import { AdminProductForm } from "@/components/admin-product-form";
 import { prisma } from "@/lib/prisma";
 import { useState } from "react";
 
-export const metadata: Metadata = { title: "Administración" };
 export const dynamic = "force-dynamic";
+
+async function generateMetadata() {
+  return { title: "Administración" };
+}
 
 export default function AdminPage() {
   const [rows, setRows] = useState<
