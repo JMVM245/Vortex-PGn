@@ -2,19 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PackageCheck, ReceiptText } from "lucide-react";
 import { AdminProductForm } from "@/components/admin-product-form";
+import { AdminProductActions } from "@/components/admin-product-actions";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Administración" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  let rows: { id: string; name: string; slug: string; status: string; priceUsdCents: number; category: { name: string } }[] = [];
+  let rows: { id: string; name: string; slug: string; status: string; priceUsdCents: number; category: { name: string }; summary: string; description: string; framework: string }[] = [];
   let pendingOrders = 0;
   let databaseReady = true;
   try {
     [rows, pendingOrders] = await Promise.all([
       prisma.product.findMany({
-        select: { id: true, name: true, slug: true, status: true, priceUsdCents: true, category: { select: { name: true } } },
+        select: { id: true, name: true, slug: true, status: true, priceUsdCents: true, summary: true, description: true, framework: true, category: { select: { name: true } } },
         orderBy: { createdAt: "desc" },
         take: 100,
       }),
@@ -53,7 +54,7 @@ export default async function AdminPage() {
         {rows.length ? (
           <div className="admin-table-wrap">
             <table>
-              <thead><tr><th>RECURSO</th><th>CATEGORÍA</th><th>PRECIO</th><th>ESTADO</th></tr></thead>
+              <thead><tr><th>RECURSO</th><th>CATEGORÍA</th><th>PRECIO</th><th>ESTADO</th><th>ACCIONES</th></tr></thead>
               <tbody>
                 {rows.map((row) => (
                   <tr key={row.id}>
@@ -61,6 +62,7 @@ export default async function AdminPage() {
                     <td>{row.category.name}</td>
                     <td>${(row.priceUsdCents / 100).toFixed(2)} USD</td>
                     <td><span className="draft-badge">{row.status}</span></td>
+                    <td><AdminProductActions product={row} /></td>
                   </tr>
                 ))}
               </tbody>
