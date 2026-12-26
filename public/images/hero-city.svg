@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="450" y1="0" x2="450" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#19102B"/><stop offset="1" stop-color="#0A0A0D"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 292 -449 0 466 306)" gradientUnits="userSpaceOnUse"><stop stop-color="#8552C4" stop-opacity=".42"/><stop offset="1" stop-color="#101016" stop-opacity="0"/></radialGradient>
+    <linearGradient id="road" x1="439" y1="386" x2="457" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="#25183A"/><stop offset="1" stop-color="#0B0B0E"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="23"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h900v580H0z"/><path fill="url(#glow)" d="M0 0h900v580H0z"/>
+  <ellipse cx="462" cy="405" fill="#9F57FF" fill-opacity=".17" rx="198" ry="37" filter="url(#blur)"/>
+  <g fill="#14121A" stroke="#484052" stroke-opacity=".42">
+    <path d="M44 281h83v170H44zM62 248h48v33H62zM138 315h75v145h-75zM161 291h30v24h-30zM222 265h70v191h-70zM238 229h38v36h-38zM302 321h62v141h-62zM372 284h79v178h-79zM395 245h34v39h-34zM469 262h78v199h-78zM492 230h32v32h-32zM562 320h70v142h-70zM643 281h80v180h-80zM668 247h31v34h-31zM736 310h64v151h-64zM812 270h50v191h-50z"/>
+  </g>
+  <g fill="#BA91FF" fill-opacity=".54">
+    <path d="M58 298h6v10h-6zm17 0h6v10h-6zm17 0h6v10h-6zM151 333h5v9h-5zm17 0h5v9h-5zm-17 20h5v9h-5zM236 283h6v10h-6zm17 0h6v10h-6zm17 0h6v10h-6zm-34 22h6v10h-6zm17 0h6v10h-6zM385 303h6v10h-6zm18 0h6v10h-6zm18 0h6v10h-6zm-36 22h6v10h-6zm18 0h6v10h-6zM485 280h6v10h-6zm17 0h6v10h-6zm17 0h6v10h-6zm-17 21h6v10h-6zM657 301h6v10h-6zm18 0h6v10h-6zm18 0h6v10h-6zm-36 22h6v10h-6zM752 331h6v10h-6zm18 0h6v10h-6zm65-43h5v9h-5z"/>
+  </g>
+  <path d="M0 440c166-43 269-14 450-3 182-10 287-40 450 3v140H0V440Z" fill="#101015" stroke="#413451" stroke-opacity=".7"/>
+  <path d="m451 435-116 145h233L451 435Z" fill="url(#road)"/>
+  <path d="m452 470-4 35m-8 30-6 45m34-110 4 35m8 30 6 45" stroke="#C09AFF" stroke-opacity=".62" stroke-width="2"/>
+  <path d="M0 518c101-35 203-37 313-16m587 16c-101-35-203-37-313-16" stroke="#A977FF" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M0 0h900v580H0z" fill="url(#sky)" fill-opacity=".08"/>
+</svg>
